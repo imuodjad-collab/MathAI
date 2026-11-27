@@ -1,0 +1,1852 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  font-family: "Instrument Sans", sans-serif;
+  color: #1c1b22;
+  background: #eae7df;
+
+  --primary: #5b4cf0;
+  --primary-light: #f1efff;
+  --border: #e6e2d9;
+  --muted: #6b6878;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* APPLICATION */
+
+.mathai-workspace {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.workspace-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* TOP TOOLBAR */
+
+.top-ribbon {
+  position: relative;
+  height: 64px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 0 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e2d9;
+
+  z-index: 1000;
+  overflow: visible;
+}
+
+.ribbon-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.ribbon-tools,
+.ribbon-history {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ribbon-tools {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+
+  /* Allow the settings panel to extend below */
+  overflow: visible;
+}
+
+.ribbon-tool,
+.ribbon-history button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #514e60;
+}
+
+.ribbon-tool:hover:not(:disabled),
+.ribbon-history button:hover:not(:disabled) {
+  background: var(--primary-light);
+}
+
+.ribbon-tool.active {
+  background: var(--primary);
+  color: white;
+}
+
+.ribbon-divider {
+  width: 1px;
+  height: 27px;
+  margin: 0 8px;
+  background: var(--border);
+}
+
+/* LEFT PAGE NAVIGATOR */
+
+.page-navigator {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 180px;
+  padding: 14px;
+  background: #fbfaf7;
+  border-right: 1px solid var(--border);
+}
+
+.navigator-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #efede8;
+  border-radius: 10px;
+}
+
+.navigator-tabs button {
+  flex: 1;
+  height: 38px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.navigator-tabs button.active {
+  background: white;
+  color: #3b2fc4;
+  font-weight: 600;
+}
+
+.page-thumbnails {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 18px 0;
+}
+
+.page-thumbnail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 130px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.thumbnail-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 116px;
+  height: 145px;
+  padding: 20px 13px;
+  background: #fffefa;
+  border: 1px solid #dedbd4;
+  border-radius: 5px;
+}
+
+.thumbnail-line {
+  width: 100%;
+  height: 1px;
+  background: #dce5ee;
+}
+
+.page-thumbnail.selected .thumbnail-paper {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 2px #eeeaff;
+}
+
+.add-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #ddd8ff;
+  border-radius: 22px;
+  background: var(--primary-light);
+  color: #3b2fc4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* CENTER NOTEBOOK */
+
+.document-workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #eae7df;
+}
+
+/* INDEPENDENT VERTICAL SCROLL */
+
+.paper-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 80px;
+}
+
+/* ONE LONG PAGE */
+
+.paper-page {
+  position: relative;
+  width: min(100%, 950px);
+  min-width: 520px;
+  height: 3000px;
+  margin: 0 auto;
+  background: #fffefa;
+  border: 1px solid #ded9ce;
+  box-shadow: 0 4px 22px rgba(40,30,10,0.10);
+  isolation: isolate;
+}
+
+/* THIN HORIZONTAL GUIDELINES */
+
+.paper-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    #dce5ee 36px,
+    transparent 37px
+  );
+
+  background-position: 0 54px;
+}
+
+/* LEFT NOTEBOOK MARGIN */
+
+.paper-page::before {
+  content: "";
+  position: absolute;
+  left: 67px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  z-index: 5;
+  background: rgba(220,100,100,.30);
+  pointer-events: none;
+}
+
+/* TITLE PRINTED ON PAPER */
+
+.paper-heading {
+  position: absolute;
+  top: 25px;
+  left: 85px;
+  right: 30px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  color: #827c79;
+  font-size: 10px;
+  letter-spacing: .5px;
+  pointer-events: none;
+}
+
+/* DRAWING CANVAS */
+
+.paper-editor-area {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Make tldraw transparent so the lines show */
+
+.paper-editor-area .tl-background {
+  background: transparent !important;
+}
+
+/* CUSTOM HAND SCROLLING LAYER */
+
+.paper-hand-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.paper-hand-overlay:active {
+  cursor: grabbing;
+}
+
+.paper-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-align: center;
+  color: #aaa5a0;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* RIGHT AI TUTOR */
+
+.tutor-dock {
+  display: flex;
+  flex-direction: column;
+  width: 330px;
+  height: 100%;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: white;
+}
+
+.tutor-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px;
+}
+
+.tutor-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: white;
+  background: var(--primary);
+}
+
+.tutor-header strong,
+.tutor-header small {
+  display: block;
+}
+
+.tutor-header strong {
+  font-size: 14px;
+}
+
+.tutor-header small {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tutor-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 16px 12px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f1efe9;
+}
+
+.tutor-tabs button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tutor-tabs button.active {
+  background: white;
+  color: #3b2fc4;
+  font-weight: 600;
+}
+
+.tutor-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.empty-chat {
+  max-width: 230px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-chat svg {
+  color: var(--primary);
+}
+
+.empty-chat h3 {
+  font-size: 15px;
+  color: #1c1b22;
+}
+
+.empty-chat p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 93%;
+}
+
+.message.user {
+  align-self: flex-end;
+}
+
+.message.assistant {
+  align-self: flex-start;
+}
+
+.message-content {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #f6f4ee;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+  background: #1c1b22;
+  color: white;
+}
+
+.context-chip {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--primary-light);
+  color: #3b2fc4;
+  font-size: 12px;
+}
+
+.tutor-input {
+  display: flex;
+  gap: 7px;
+  padding: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.tutor-input input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.tutor-input button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  background: var(--primary);
+}
+
+/* VOICE TAB */
+
+.voice-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.voice-orb {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.voice-content h3 {
+  margin-top: 25px;
+}
+
+.voice-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.voice-content button {
+  margin: 15px 0;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+}
+
+.voice-content small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* SMALLER DISPLAYS */
+
+@media (max-width: 1100px) {
+  .page-navigator {
+    width: 145px;
+    padding: 8px;
+  }
+
+  .tutor-dock {
+    width: 280px;
+  }
+
+  .top-ribbon {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   MATHAI V4.3 — WRITING SETTINGS
+========================================= */
+
+.pen-settings-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+.pen-settings-popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -85px;
+  z-index: 1100;
+
+  width: 275px;
+  padding: 18px;
+
+  background: white;
+  border: 1px solid #e6e2d9;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(40,30,10,.12);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.pen-settings-popover h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: #1c1b22;
+}
+
+.setting-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6878;
+}
+
+.color-options {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.color-option {
+  width: 39px;
+  height: 39px;
+
+  padding: 4px;
+
+  display: grid;
+  place-items: center;
+
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.color-option span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.color-option.selected {
+  border-color: #5b4cf0;
+}
+
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.size-option {
+  min-height: 38px;
+  border: 1px solid #e6e2d9;
+  border-radius: 9px;
+
+  background: #f6f4ee;
+  color: #6b6878;
+  font-size: 12px;
+}
+
+.size-option.selected {
+  background: #f1efff;
+  border-color: #5b4cf0;
+  color: #3b2fc4;
+  font-weight: 600;
+}
+
+.settings-help {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b6878;
+}
+
+/* =====================================
+   MATHAI V4.4 — EQUATION EDITOR
+===================================== */
+
+.equation-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(25, 22, 40, 0.42);
+}
+
+.equation-dialog {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  color: #1c1b22;
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.equation-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e6e2d9;
+}
+
+.equation-dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #3b2fc4;
+  font-size: 19px;
+}
+
+.equation-dialog-header p {
+  margin: 9px 0 0;
+  color: #6b6878;
+  font-size: 13px;
+}
+
+.equation-close {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #6b6878;
+}
+
+.equation-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px 24px;
+}
+
+.equation-dialog-body label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.equation-mathfield {
+  display: block;
+  width: 100%;
+  min-height: 65px;
+  padding: 13px;
+  border: 1px solid #d8d3f8;
+  border-radius: 10px;
+  background: #fffefa;
+  font-size: 23px;
+}
+
+.equation-mathfield:focus-within {
+  outline: 2px solid #5b4cf0;
+}
+
+.equation-templates {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.equation-templates button {
+  padding: 8px 12px;
+  border: 1px solid #ddd8ff;
+  border-radius: 8px;
+  background: #f1efff;
+  color: #3b2fc4;
+  font-size: 12px;
+}
+
+.equation-preview {
+  min-height: 100px;
+  display: grid;
+  place-items: center;
+  overflow-x: auto;
+  padding: 15px;
+  border: 1px solid #e6e2d9;
+  border-radius: 10px;
+  background: #fffefa;
+  font-size: 20px;
+}
+
+.equation-hint {
+  margin: 0;
+  color: #6b6878;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.equation-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #e6e2d9;
+}
+
+.equation-cancel,
+.equation-save {
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.equation-cancel {
+  border: 1px solid #e6e2d9;
+  background: white;
+  color: #514e60;
+}
+
+.equation-save {
+  border: 1px solid #5b4cf0;
+  background: #5b4cf0;
+  color: white;
+}
+
+.equation-save:disabled {
+  opacity: 0.45;
+}
+
+.mathai-equation-shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 254, 250, 0.94);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.mathai-equation-content {
+  width: 100%;
+  overflow: hidden;
+  color: #1c1b22;
+  font-size: 22px;
+  text-align: center;
+}
+
+.mathai-equation-content .katex-display {
+  margin: 0;
+}
+
+/* ======================================
+   MATHAI V4.4.2 — COMPACT EQUATION POPUP
+====================================== */
+
+.equation-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 18, 30, 0.48);
+}
+
+.equation-popup {
+  width: min(950px, 100%);
+  max-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e3dfd7;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #222033;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.24);
+}
+
+/* HEADER */
+
+.equation-popup-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eeeae4;
+}
+
+.equation-popup-brand,
+.equation-popup-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.equation-popup-brand {
+  font-size: 14px;
+}
+
+.equation-popup-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #5b4cf0;
+  color: white;
+}
+
+.equation-popup-modes {
+  display: flex;
+  gap: 3px;
+  margin-right: auto;
+  padding: 4px;
+  border-radius: 9px;
+  background: #f1eee9;
+}
+
+.equation-popup-modes button {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  background: transparent;
+  color: #555064;
+  font-size: 12px;
+}
+
+.equation-popup-modes button.selected {
+  background: white;
+  color: #5140df;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.equation-popup-modes button:disabled {
+  opacity: 0.45;
+}
+
+.equation-popup-actions {
+  margin-left: auto;
+}
+
+.equation-popup-cancel,
+.equation-popup-save {
+  min-height: 36px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.equation-popup-cancel {
+  border: 1px solid #ddd8eb;
+  background: white;
+  color: #262338;
+}
+
+.equation-popup-save {
+  border: 1px solid #5b4cf0;
+  background: #5b4cf0;
+  color: white;
+  font-weight: 600;
+}
+
+.equation-popup-close {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #777385;
+}
+
+/* BODY */
+
+.equation-popup-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+}
+
+.math-field-container {
+  display: block;
+}
+
+.math-field-container.hidden {
+  display: none;
+}
+
+.mathai-math-input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px;
+  border: 1.5px solid #8072ff;
+  border-radius: 10px;
+  background: white;
+  font-size: 27px;
+  line-height: 1.5;
+}
+
+.mathai-math-input::part(virtual-keyboard-toggle) {
+  display: none;
+}
+
+.equation-latex-input {
+  display: block;
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 14px;
+  border: 1.5px solid #8072ff;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  color: #242035;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+}
+
+.equation-popup-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0 12px;
+  color: #777385;
+  font-size: 11px;
+}
+
+.equation-popup-meta span:first-child {
+  color: #5b4cf0;
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* KEYBOARD TABS */
+
+.equation-key-tabs {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  background: #f1eee9;
+}
+
+.equation-key-tabs button {
+  min-width: 45px;
+  min-height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #5d5667;
+  font-size: 12px;
+}
+
+.equation-key-tabs button.selected {
+  background: white;
+  color: #5140df;
+  font-weight: 700;
+}
+
+/* SYMBOL SHORTCUTS */
+
+.equation-shortcuts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.equation-shortcuts button {
+  padding: 8px 12px;
+  border: 1px solid #ddd6ff;
+  border-radius: 18px;
+  background: #f5f2ff;
+  color: #5b4cf0;
+  font-size: 12px;
+}
+
+.equation-shortcuts button:hover {
+  background: #ebe5ff;
+}
+
+/* INTEGRATED KEYBOARD */
+
+.equation-key-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.equation-key-grid button {
+  min-height: 44px;
+  border: 1px solid #e4ded3;
+  border-radius: 8px;
+  background: #faf9f6;
+  color: #292638;
+  font-size: 17px;
+  font-weight: 500;
+  transition: background .12s ease;
+}
+
+.equation-key-grid button:hover {
+  background: #eee9ff;
+  border-color: #c6baff;
+}
+
+.equation-key-grid button:active {
+  background: #dfd7ff;
+}
+
+.equation-key-grid button.operator-key {
+  background: #f0edff;
+  border-color: #ddd5ff;
+  color: #5140df;
+}
+
+.equation-latex-help {
+  margin: 15px 0 0;
+  color: #777385;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .equation-popup-backdrop {
+    padding: 10px;
+  }
+
+  .equation-popup {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .equation-popup-header {
+    gap: 8px;
+  }
+
+  .equation-popup-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .equation-key-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mathai-math-input {
+    font-size: 23px;
+  }
+}
+
+/* ===========================================
+   MATHAI V4.5 — SCAN AND HANDWRITE INPUT
+=========================================== */
+
+.mathai-v45-popup {
+  width: min(920px, calc(100vw - 32px));
+}
+
+.mathai-scan-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mathai-input-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mathai-input-methods button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 10px;
+  border: 1px solid #e5e1ed;
+  border-radius: 10px;
+  background: #faf9f6;
+  color: #575263;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mathai-input-methods button.active {
+  background: #f1efff;
+  border-color: #7d70f6;
+  color: #5140df;
+}
+
+.mathai-capture-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 260px;
+  padding: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.mathai-capture-area.dark {
+  background: #252633;
+  color: white;
+}
+
+.mathai-capture-area.light {
+  background: #faf9f6;
+  border: 1px dashed #bdb5e6;
+  color: #5140df;
+}
+
+.mathai-capture-area strong {
+  font-size: 15px;
+}
+
+.mathai-capture-area span {
+  color: #a9a8b9;
+  font-size: 12px;
+}
+
+.mathai-capture-area.light span {
+  color: #777385;
+}
+
+.mathai-capture-area > button {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #fff;
+  color: #242331;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mathai-capture-area > button:disabled {
+  opacity: 0.55;
+}
+
+.mathai-capture-area.light > button {
+  background: #5b4cf0;
+  color: white;
+}
+
+.mathai-camera-video {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.mathai-camera-video.hidden {
+  display: none;
+}
+
+.mathai-scan-image {
+  display: block;
+  max-width: 100%;
+  max-height: 285px;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.mathai-scan-error {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #a72d33;
+  font-size: 12px;
+}
+
+/* HANDWRITING PAD */
+
+.mathai-handwrite {
+  border: 1px solid #ded9e8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fffefa;
+}
+
+.mathai-handwrite-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e6e2d9;
+  color: #6b6878;
+  font-size: 12px;
+}
+
+.mathai-handwrite-tools > div {
+  display: flex;
+  gap: 6px;
+}
+
+.mathai-handwrite-tools button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #514e60;
+}
+
+.mathai-handwrite-tools button.selected {
+  background: #f1efff;
+  border-color: #d8d0ff;
+  color: #5140df;
+}
+
+.mathai-handwrite-canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+  cursor: crosshair;
+  touch-action: none;
+  background-color: #fffefa;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 34px,
+    #dce5ee 35px,
+    transparent 36px
+  );
+}
+
+/* EQUATION CORRECTION */
+
+.mathai-recognition {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #ece8df;
+}
+
+.mathai-recognition-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mathai-recognition-heading strong {
+  font-size: 14px;
+}
+
+.mathai-recognition-heading span {
+  color: #5b4cf0;
+  font-size: 12px;
+}
+
+.mathai-recognition p,
+.mathai-recognition small {
+  margin: 0;
+  color: #777385;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mathai-recognized-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 13px;
+  resize: vertical;
+  border: 1px solid #aca4fb;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: #242035;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+}
+
+.mathai-recognized-input:focus {
+  border-color: #5b4cf0;
+  box-shadow: 0 0 0 2px #ede9ff;
+}
+
+.mathai-equation-preview,
+.mathai-latex-preview {
+  padding: 18px;
+  border: 1px solid #e4dfd7;
+  border-radius: 9px;
+  background: #fffefa;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.mathai-equation-preview .katex-display,
+.mathai-latex-preview .katex-display {
+  margin: 0;
+}
+
+.mathai-latex-preview {
+  margin-top: 16px;
+}
+
+.mathai-latex-preview > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #777385;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .mathai-input-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .mathai-capture-area {
+    min-height: 210px;
+  }
+
+  .mathai-handwrite-canvas {
+    height: 190px;
+  }
+}
+
+/* MATHAI V4.5.1 — PHOTO ACTION BUTTONS */
+
+.mathai-camera-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 2;
+}
+
+.mathai-camera-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+  border: none;
+  border-radius: 22px;
+
+  background: white;
+  color: #242331;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mathai-camera-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mathai-camera-actions button.mathai-delete-photo {
+  background: #fff0f0;
+  color: #c53030;
+  border: 1px solid #f3c6c6;
+}
+
+.mathai-camera-actions button.mathai-delete-photo:hover {
+  background: #ffe0e0;
+}
+
+/* ==========================================
+   MATHAI V4.5.3 — STUDY LIBRARY
+========================================== */
+
+.mathai-library-sidebar {
+  width: 260px;
+  padding: 0;
+  background: #fbfaf7;
+}
+
+.library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 19px 15px 14px;
+  border-bottom: 1px solid #e6e2d9;
+}
+
+.library-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.library-heading strong {
+  font-size: 15px;
+  color: #242033;
+}
+
+.library-heading small {
+  font-size: 11px;
+  color: #777385;
+}
+
+.library-icon-button,
+.library-more-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #6b6878;
+}
+
+.library-icon-button {
+  color: #5b4cf0;
+}
+
+.library-icon-button:hover,
+.library-more-button:hover {
+  background: #eeebff;
+}
+
+.library-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px;
+  padding: 11px;
+  border: 1px solid #ddd7fb;
+  border-radius: 10px;
+  background: white;
+}
+
+.library-create-form input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px;
+  border: 1px solid #ddd7fb;
+  border-radius: 7px;
+  outline: none;
+}
+
+.library-create-form input:focus {
+  border-color: #5b4cf0;
+}
+
+.library-create-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.library-create-actions button {
+  flex: 1;
+  min-height: 32px;
+  padding: 6px;
+  border: 1px solid #ddd7fb;
+  border-radius: 7px;
+  background: #f4f1ff;
+  color: #4d3ccd;
+  font-size: 11px;
+}
+
+.library-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 9px;
+}
+
+.library-empty {
+  padding: 10px;
+  color: #777385;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.library-folder {
+  margin-bottom: 6px;
+}
+
+.library-folder-header,
+.library-page-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 8px;
+}
+
+.library-folder-header:hover,
+.library-page-row:hover {
+  background: #f0eee8;
+}
+
+.library-folder-toggle,
+.library-page-open {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 5px;
+  border: 0;
+  background: transparent;
+  color: #282536;
+  text-align: left;
+}
+
+.library-folder-toggle svg:nth-child(2) {
+  color: #5b4cf0;
+  flex-shrink: 0;
+}
+
+.library-folder-toggle span,
+.library-page-open span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.library-folder-toggle span {
+  font-weight: 600;
+}
+
+.library-folder-content {
+  margin-left: 23px;
+  padding-left: 9px;
+  border-left: 1px solid #e4ded8;
+}
+
+.library-page-row.selected {
+  background: #eeebff;
+}
+
+.library-page-row.selected .library-page-open {
+  color: #5140df;
+  font-weight: 600;
+}
+
+.library-page-open svg {
+  flex-shrink: 0;
+  color: #8a8494;
+}
+
+.library-page-row.selected svg {
+  color: #5b4cf0;
+}
+
+.library-more-button {
+  width: 26px;
+  height: 29px;
+}
+
+.library-add-page {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  color: #5b4cf0;
+  font-size: 12px;
+}
+
+.library-add-page:hover {
+  text-decoration: underline;
+}
+
+/* ACTION MENUS */
+
+.library-action-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 3px 8px 12px;
+  padding: 5px;
+  border: 1px solid #e6e2d9;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(40, 30, 20, 0.06);
+}
+
+.library-action-menu > button,
+.library-move-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #514e60;
+  text-align: left;
+  font-size: 11px;
+}
+
+.library-action-menu > button:hover,
+.library-move-list button:hover {
+  background: #f3f0ff;
+}
+
+.library-action-menu > button.danger {
+  color: #bf3a43;
+}
+
+.library-move-list {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  border-top: 1px solid #eeeae4;
+}
+
+.library-move-list small {
+  padding: 8px;
+  color: #777385;
+  font-size: 11px;
+}
+
+/* TRASH */
+
+.library-footer {
+  flex-shrink: 0;
+  padding: 11px;
+  border-top: 1px solid #e6e2d9;
+}
+
+.library-trash-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b6878;
+  font-size: 12px;
+}
+
+.library-trash-button:hover,
+.library-trash-button.selected {
+  background: #eeebff;
+  color: #5140df;
+}
+
+.library-trash-button > span {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.library-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: #5b4cf0;
+  font-size: 12px;
+}
+
+.library-trash-content h3 {
+  margin: 12px 3px 5px;
+  font-size: 15px;
+}
+
+.library-trash-content > p {
+  margin: 0 3px 12px;
+  color: #777385;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.library-trash-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 7px;
+  margin-bottom: 5px;
+  border: 1px solid #e6e2d9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.library-trash-item > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.library-trash-item button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: #f1efff;
+  color: #5b4cf0;
+}
+
+/* KEEP THE THREE-COLUMN LAYOUT */
+
+@media (max-width: 1100px) {
+  .mathai-library-sidebar {
+    width: 225px;
+  }
+}
+
+@media (max-width: 850px) {
+  .mathai-library-sidebar {
+    width: 195px;
+  }
+}
+
+
+
